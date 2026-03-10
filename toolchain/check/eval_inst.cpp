@@ -146,8 +146,12 @@ auto EvalConstantInst(Context& context, SemIR::InstId inst_id,
 
     return ConstantEvalResult::NotConstant;
   }
+  auto value_const_id = context.constant_values().Get(inst.value_id);
+  if (value_const_id.is_constant()) {
+      return ConstantEvalResult::Existing(value_const_id);
+  }
 
-  return ConstantEvalResult::TODO;
+  return ConstantEvalResult::NotConstant;
 }
 
 auto EvalConstantInst(Context& context, SemIR::ClassElementAccess inst)
